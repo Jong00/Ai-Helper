@@ -98,7 +98,7 @@ def run_agent(question: str):
                 "tools": TOOLS,
                 "stream": False
             },
-            timeout=120.0
+            timeout=300.0
         )
 
         response.raise_for_status()

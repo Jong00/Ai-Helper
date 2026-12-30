@@ -20,7 +20,7 @@ def retrieve_documents(question: str, top_k: int = TOP_K):
         path=str(CHROMA_DIR)
     )
 
-    collection = client.get_collection(
+    collection = client.get_or_create_collection(
         name="company_documents",
         embedding_function=None
     )
