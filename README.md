@@ -26,6 +26,7 @@ docker compose up -d --build
 ```
 ## 서비스 접속
 - 로컬 환경 : http://localhost:8080
+- 서버 환경 : http://서버IP:8080
 
 ## 참고 사항
  - 최초 실행 시 Ollama 및 필요한 AI 모델이 자동으로 설치됩니다.
