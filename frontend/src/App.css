@@ -1,0 +1,674 @@
+/* ========================================
+   공통 테마
+======================================== */
+:root {
+  --bg: #0b1419;
+  --panel: #111e24;
+  --border: #263b40;
+  --primary: #23856c;
+  --accent: #4ecba8;
+  --text: #e5efed;
+  --muted: #8b9da4;
+
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+
+  background: radial-gradient(
+    ellipse at top right,
+    #12312f 0%,
+    #0b1419 55%
+  );
+}
+
+
+/* ========================================
+   상단 헤더
+======================================== */
+.app-header {
+  background: #0c171c;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: #173c36;
+  color: var(--accent);
+  border: 1px solid #2d6257;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.brand h1 {
+  font-size: 21px;
+  color: #edf7f4;
+  letter-spacing: 0.7px;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.prototype-label {
+  background: #173c36;
+  color: var(--accent);
+  border: 1px solid #2d6257;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   전체 레이아웃
+======================================== */
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ========================================
+   왼쪽 문서 관리
+======================================== */
+.document-panel {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.document-panel h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.upload-button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.upload-button:hover:not(:disabled) {
+  background: #2b9e80;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.document-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 12px;
+  gap: 8px;
+}
+
+.document-header h3 {
+  font-size: 13px;
+}
+
+.refresh-button,
+.clear-button {
+  background: #17262c;
+  border: 1px solid var(--border);
+  color: #b4c5ca;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.refresh-button:hover:not(:disabled),
+.clear-button:hover:not(:disabled) {
+  background: #26383b;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.document-item > div {
+  min-width: 0;
+}
+
+.file-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: #173c36;
+  color: var(--accent);
+  border: 1px solid #29574f;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.document-name {
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.document-item small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+
+/* ========================================
+   메인 채팅 컨테이너
+======================================== */
+.main-panel {
+  flex: 1;
+  min-width: 0;
+  background: #101b21;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   상단 툴바 및 AI 모드 콤보박스
+======================================== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.mode-selector label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mode-selector select {
+  min-width: 160px;
+  padding: 10px 14px;
+  background: #173c36;
+  color: var(--accent);
+  border: 1px solid #358f79;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mode-selector select option {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.mode-selector select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mode-selector select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   채팅 화면
+======================================== */
+.chat-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #34534f transparent;
+}
+
+
+/* ========================================
+   초기 안내 화면
+======================================== */
+.welcome {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.welcome::before {
+  content: "AI";
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent);
+  background: #153a37;
+  border: 1px solid #29574f;
+  border-radius: 20px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  color: #edf7f4;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   사용자 및 AI 메시지
+======================================== */
+.message {
+  padding: 18px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  max-width: min(88%, 900px);
+}
+
+.message.user {
+  margin-left: auto;
+  background: #1b4038;
+  color: #e5f7ee;
+}
+
+.message.assistant {
+  margin-right: auto;
+  background: #17262c;
+  border: 1px solid var(--border);
+}
+
+.message-label {
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.message-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   RAG 참고 문서 및 Agent 도구
+======================================== */
+.sources,
+.tools {
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 12px;
+}
+
+.source-item {
+  margin-top: 8px;
+  color: #a1bbb5;
+}
+
+.tool-tag {
+  display: inline-block;
+  background: #173c36;
+  color: var(--accent);
+  padding: 5px 9px;
+  border-radius: 5px;
+  margin: 8px 4px;
+}
+
+
+/* ========================================
+   채팅 입력 영역
+======================================== */
+
+.chat-input {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 20px;
+  background: #101b21;
+  border-top: 1px solid var(--border);
+}
+
+.chat-input textarea {
+  flex: 1;
+  min-width: 0;
+  background: #16252a;
+  color: var(--text);
+  border: 1px solid #2a4145;
+  border-radius: 9px;
+  padding: 15px;
+  resize: vertical;
+}
+
+.chat-input textarea::placeholder {
+  color: var(--muted);
+}
+
+.chat-input textarea:focus {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.chat-input button {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 0 25px;
+  transition: background 0.2s;
+}
+
+.chat-input button:hover:not(:disabled) {
+  background: #2b9e80;
+}
+
+.loading-message {
+  color: var(--accent);
+  font-size: 13px;
+  padding: 15px;
+}
+
+
+/* ========================================
+   오류 및 성공 알림
+======================================== */
+.error-message,
+.success-message {
+  margin: 12px 20px 0;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.error-message {
+  background: #392526;
+  color: #ffaaaa;
+}
+
+.success-message {
+  background: #173c36;
+  color: var(--accent);
+}
+
+
+/* ========================================
+   반응형 화면
+======================================== */
+@media (max-width: 760px) {
+
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .workspace {
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .app-header {
+    padding: 14px 16px;
+  }
+
+  .document-panel {
+    width: 100%;
+    max-height: 300px;
+  }
+
+  .main-panel {
+    min-height: 600px;
+  }
+
+  .messages {
+    min-height: 360px;
+    padding: 16px;
+  }
+
+  .mode-selector select {
+    min-width: 120px;
+  }
+
+  .welcome {
+    padding: 60px 12px;
+  }
+
+  .welcome h1 {
+    font-size: 22px;
+  }
+}
+
+/* ========================================
+   다중 대화 탭
+======================================== */
+.conversation-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 12px 20px;
+  background: var(--panel);
+
+  border-bottom: 1px solid var(--border);
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #34534f transparent;
+}
+
+.conversation-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  flex: 0 0 auto;
+
+  min-width: 110px;
+  max-width: 220px;
+
+  padding: 4px 8px;
+
+  background: #17262c;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  transition: background 0.2s,
+              border-color 0.2s;
+}
+
+.conversation-tab:hover {
+  background: #21343a;
+}
+
+.conversation-tab.active {
+  background: #173c36;
+  border-color: #358f79;
+}
+
+.tab-select {
+  flex: 1;
+  min-width: 0;
+
+  background: transparent;
+  border: 0;
+
+  padding: 7px 8px;
+
+  color: var(--muted);
+  font-size: 13px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversation-tab.active .tab-select {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tab-close {
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+
+  color: var(--muted);
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.tab-close:hover:not(:disabled) {
+  background: #36514d;
+  color: white;
+}
+
+.tab-close:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+
+/* 답변 생성 중 표시 */
+.tab-loading {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: var(--accent);
+  border-radius: 50%;
+
+  animation: tab-pulse 1.5s infinite;
+}
+
+@keyframes tab-pulse {
+
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   대화별 채팅 컨테이너
+======================================== */
+.conversation-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.conversation-view[hidden] {
+  display: none;
+}
+
+
+/* ========================================
+   모바일 대화 탭
+======================================== */
+@media (max-width: 760px) {
+
+  .conversation-tabs {
+    padding: 10px 12px;
+  }
+
+  .conversation-tab {
+    max-width: 170px;
+  }
+}
